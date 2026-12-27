@@ -115,7 +115,7 @@ Implemented in Xilinx Vivado targeting the **Digilent Nexys A7-100T** (`xc7a100t
 
 The `St` RTL was also taken through an ASIC physical design flow in **Synopsys IC Compiler II (ICC2)**, shown below at the post-Clock Tree Synthesis stage (`St_LIB:St.cts.design`) with standard-cell placement (RVT cells), power/ground grid, signal routing, and perimeter I/O pins.
 
-![Synopsys ICC2 Physical Layout](assets/GCD_GDS2.jpg)
+![Synopsys ICC2 Physical Layout]w:\Documents\Vivado\Photos\GCD_GDS2.png
 
 ---
 
