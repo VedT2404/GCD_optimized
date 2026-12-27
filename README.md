@@ -28,7 +28,7 @@ Rather than classical Euclidean division, the core (`St` / `top`) computes `gcd(
 
 Elaboration in Vivado yields **56 cells**, **26 I/O ports**, and **171 nets**, with zero inferred latches and a 28-register datapath (`a[7:0]`, `b[7:0]`, `gcd[7:0]`, `shift_count[2:0]`, and `load`).
 
-![RTL Elaborated Schematic](assets/GCD_Schematic.jpeg)
+<img width="1600" height="999" alt="GCD_Schematic" src="https://github.com/user-attachments/assets/d740449b-2474-43ca-a340-a23245807afc" />
 
 ---
 
@@ -36,20 +36,16 @@ Elaboration in Vivado yields **56 cells**, **26 I/O ports**, and **171 nets**, w
 
 ```text
 GCD_Optimized/
-├── assets/
-│   ├── GCD_Schematic.jpeg               # Vivado RTL elaborated schematic
-│   ├── GCD_Waveform.png                 # Vivado XSim behavioural simulation waveform
-│   ├── GCD_optimized_utilization.png    # Post-implementation FPGA resource utilization
-│   ├── GCD_optimized_power_report.png   # Vivado on-chip power summary
-│   └── GCD_GDS2.jpg                     # Synopsys ICC2 post-CTS physical layout
-├── src/
-│   ├── St.v                             # Core GCD module (with Vivado ILA probe instance)
-│   └── top.v                            # Standalone GCD module (ILA disabled for synthesis/impl)
-├── sim/
-│   └── tb_St.v                          # Directed testbench (100 MHz clock)
-└── constrs/
-    ├── St.xdc                           # Clock constraint (Nexys A7-100T, Pin E3, 100 MHz)
-    └── top.xdc                          # Nexys A7-100T board pinout reference
+├── README.md
+└── GCD_Optimized.srcs/
+    ├── sources_1/new/
+    │   ├── St.v       # Core GCD module (with Vivado ILA probe instance)
+    │   └── top.v      # Standalone GCD module (ILA disabled for synthesis/impl)
+    ├── sim_1/new/
+    │   └── tb_St.v    # Directed testbench (100 MHz clock)
+    └── constrs_1/new/
+        ├── St.xdc     # Clock constraint (Nexys A7-100T, Pin E3, 100 MHz)
+        └── top.xdc    # Nexys A7-100T board pinout reference
 ```
 
 ---
@@ -67,7 +63,7 @@ Simulated in Vivado XSim using `tb_St.v` with a 100 MHz clock (`10 ns` period) a
 | 5 | 100 | 25 | 25 | Exact multiple |
 | 6 | 7 | 13 | 1 | Coprime primes (evaluated after 1015 ns) |
 
-![Behavioural Simulation Waveform](assets/GCD_Waveform.png)
+<img width="661" height="350" alt="GCD_Waveform" src="https://github.com/user-attachments/assets/30365652-4f28-41bd-b654-4932857111c5" />
 
 > *Waveform note: XSim radix is set to signed decimal in this capture, so the `255` (`8'hFF`) vector at 615–815 ns displays as `-1`.*
 
@@ -90,7 +86,7 @@ Implemented in Xilinx Vivado targeting the **Digilent Nexys A7-100T** (`xc7a100t
 | F7 / F8 Muxes | 0 | 31,700 / 15,850 | 0.00% |
 | Unique Control Sets | 4 | 15,850 | 0.03% |
 
-![FPGA Resource Utilization](assets/GCD_optimized_utilization.png)
+<img width="494" height="212" alt="GCD_optimized_utilization" src="https://github.com/user-attachments/assets/65f2f8f4-39e2-4e8f-96a6-5136e75796ba" />
 
 ### Power Analysis (Post-Implementation, Vectorless Estimate)
 
@@ -107,7 +103,7 @@ Implemented in Xilinx Vivado targeting the **Digilent Nexys A7-100T** (`xc7a100t
 
 > *Note: Power figures are post-implementation vectorless estimates (`Low` confidence level in Vivado); SAIF-annotated switching activity would refine dynamic power.*
 
-![Vivado Power Report](assets/GCD_optimized_power_report.png)
+<img width="665" height="323" alt="GCD_optimized_power_report" src="https://github.com/user-attachments/assets/3ee174a0-9176-423d-9a74-e31ff8634dd6" />
 
 ---
 
@@ -115,14 +111,14 @@ Implemented in Xilinx Vivado targeting the **Digilent Nexys A7-100T** (`xc7a100t
 
 The `St` RTL was also taken through an ASIC physical design flow in **Synopsys IC Compiler II (ICC2)**, shown below at the post-Clock Tree Synthesis stage (`St_LIB:St.cts.design`) with standard-cell placement (RVT cells), power/ground grid, signal routing, and perimeter I/O pins.
 
-![Synopsys ICC2 Physical Layout]w:\Documents\Vivado\Photos\GCD_GDS2.png
+<img width="2560" height="1600" alt="GCD_GDS2" src="https://github.com/user-attachments/assets/670d145a-da58-47e0-a642-f34ce94d09dd" />
 
 ---
 
 ## How to Run
 
 1. Open **Xilinx Vivado** and create a project targeting the **Nexys A7-100T (`xc7a100tcsg324-1`)**.
-2. Add `src/top.v` (standalone synthesis) or `src/St.v` (if `ila_0` IP is generated) and set the file type to **SystemVerilog** (the RTL uses `logic` and `always_ff`).
-3. Add `constrs/St.xdc` for the 100 MHz clock constraint.
-4. Add `sim/tb_St.v` as the simulation source and run **Behavioral Simulation**.
+2. Add `GCD_Optimized.srcs/sources_1/new/top.v` (standalone synthesis) or `St.v` (if `ila_0` IP is generated) and set the file type to **SystemVerilog** (the RTL uses `logic` and `always_ff`).
+3. Add `GCD_Optimized.srcs/constrs_1/new/St.xdc` for the 100 MHz clock constraint.
+4. Add `GCD_Optimized.srcs/sim_1/new/tb_St.v` as the simulation source and run **Behavioral Simulation**.
 5. Run **Synthesis → Implementation** to reproduce utilization and power reports.
